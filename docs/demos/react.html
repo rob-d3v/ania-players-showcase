@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React demo — Ania Players</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="./demo-shared.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span><span>Ania&nbsp;<span class="grad-text">Players</span></span></a>
+      <div class="nav-links">
+        <a href="../index.html#packages">Packages</a>
+        <a href="./index.html">Live demos</a>
+        <a href="../docs.html">Commands &amp; props</a>
+        <a class="gh" href="https://github.com/rob-d3v/web-player" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" style="padding-top:34px;padding-bottom:40px;">
+    <a class="demo-back" href="./index.html">← All demos</a>
+    <div class="page-head" style="text-align:left;padding:0 0 8px;">
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">React — <span class="grad-text">ania-avatar-react</span></h1>
+      <p style="margin:0;"><code>&lt;AvatarChatbot&gt;</code> / <code>&lt;AniaAvatar&gt;</code> components plus hooks (<code>useChatbot</code>, <code>useTTSDetection</code>, …).</p>
+    </div>
+    <div class="demo-meta">
+      <span class="status-pill snippet">◐ snippet (live attempt below)</span>
+      <span class="src">npm: ania-avatar-react · repo: rob-d3v/web-player</span>
+    </div>
+
+    <div class="note">
+      <span class="ic">⚠️</span>
+      <span><strong>CDN publish pending.</strong> The React lib is published to <strong>npm</strong> as <code>ania-avatar-react</code>, but its GitHub <code>dist/</code> (repo <code>web-player</code>) is not yet live on jsDelivr, and the bundle is shipped obfuscated with bare <code>react</code>/<code>react-dom</code> imports — so a stable, zero-config browser mount isn't guaranteed today. This page therefore leads with the real integration code and runs a best-effort live attempt below (it self-reports if the module can't be resolved). The simplest production-grade live React experience today is the <a href="./web-component.html">Web Component</a>, usable directly from JSX.</span>
+    </div>
+
+    <div class="code" style="max-width:780px;">
+      <div class="label"><span>install &amp; use</span><button class="copy-btn">copy</button></div>
+<pre>npm i ania-avatar-react
+
+import { AvatarChatbot } from 'ania-avatar-react';
+
+export default function App() {
+  return (
+    &lt;AvatarChatbot
+      avatarUrl="https://example.com/avatar.ania"
+      avatarPassword="secret"
+      webhookUrl="https://n8n.example.com/webhook/chat"
+      assistantName="Luna"
+      enableTTS enableSTT enableAttachments
+    /&gt;
+  );
+}</pre>
+    </div>
+
+    <div class="code" style="max-width:780px;margin-top:14px;">
+      <div class="label"><span>standalone avatar + hook</span><button class="copy-btn">copy</button></div>
+<pre>import { AniaAvatar, useTTSDetection } from 'ania-avatar-react';
+
+const { speak } = useTTSDetection({
+  onTalkStart: () =&gt; player.animationController.setTalkingState(true),
+  onTalkEnd:   () =&gt; player.animationController.setTalkingState(false),
+});
+
+&lt;AniaAvatar avatarUrl="/avatar.ania" width={300} height={300}
+            onLoad={setPlayer} /&gt;</pre>
+    </div>
+
+    <div class="code" style="max-width:780px;margin-top:14px;">
+      <div class="label"><span>use the WC drop-in from JSX (works today)</span><button class="copy-btn">copy</button></div>
+<pre>import 'ania-avatar-wc'; // or the CDN &lt;script&gt;
+// &lt;ania-avatar&gt; is a real custom element — render it in any JSX:
+&lt;ania-avatar avatar-url="/avatar.ania" width="320" height="320" lip-sync-enabled /&gt;</pre>
+    </div>
+
+    <div class="demo-card" style="margin-top:24px;">
+      <div class="demo-bar"><h3>Best-effort live attempt</h3><span id="reg" class="status-pill snippet">trying…</span></div>
+      <div class="demo-body">
+        <div class="demo-stage">
+          <div class="stage-canvas avatar-host"><div id="react-root" style="display:grid;place-items:center;color:var(--text-faint);font-size:0.85rem;padding:16px;text-align:center;">loading React + lib…</div></div>
+          <div class="stage-side">
+            <div id="log" class="demo-log" style="height:200px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><span>Ania Players · ania-avatar-react · MIT</span><span><a href="https://github.com/rob-d3v/web-player" target="_blank" rel="noopener">GitHub ↗</a></span></div></footer>
+
+  <script src="../assets/main.js"></script>
+  <script type="module">
+    const log  = document.getElementById('log');
+    const reg  = document.getElementById('reg');
+    const root = document.getElementById('react-root');
+    const print = (...a) => { log.textContent += a.join(' ') + '\n'; log.scrollTop = log.scrollHeight; };
+    const fail = (msg) => {
+      reg.textContent = '◐ snippet only';
+      root.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-faint);font-size:0.85rem;">Live React mount unavailable.<br/>See the integration snippets above —<br/>they are the real, supported API.</div>';
+      print(msg);
+      print('This is expected while the React lib CDN publish is pending. Use the Web Component demo for a guaranteed-live React-compatible mount.');
+    };
+
+    print('Attempting to resolve React 18 + ania-avatar-react via esm.sh…');
+    try {
+      // React itself resolves fine from esm.sh; the lib is attempted from its GitHub repo.
+      const React = (await import('https://esm.sh/react@18')).default;
+      const { createRoot } = await import('https://esm.sh/react-dom@18/client');
+      print('✓ React 18 + react-dom resolved.');
+
+      let lib = null;
+      try {
+        lib = await import('https://esm.sh/gh/rob-d3v/web-player@main?bundle');
+      } catch (e1) {
+        print('• web-player GitHub module not resolvable (' + (e1?.message || e1) + ')');
+      }
+
+      if (lib && (lib.AniaAvatar || lib.AvatarChatbot)) {
+        const Comp = lib.AniaAvatar || lib.AvatarChatbot;
+        createRoot(root).render(React.createElement(Comp, { width: 300, height: 300, theme: 'dark' }));
+        reg.textContent = '✓ React component mounted';
+        reg.className = 'status-pill live';
+        print('✓ Mounted <' + (lib.AniaAvatar ? 'AniaAvatar' : 'AvatarChatbot') + ' />. Paste an avatar URL in your own build to load one.');
+      } else {
+        fail('• ania-avatar-react module not yet published to a CDN-resolvable location.');
+      }
+    } catch (e) {
+      fail('• Live attempt failed: ' + (e?.message || e));
+    }
+  </script>
+</body>
+</html>

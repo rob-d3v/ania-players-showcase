@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ania Players — one engine, every framework</title>
+  <meta name="description" content="The Ania avatar player ecosystem: one framework-agnostic engine (ania-avatar-core) with drop-in wrappers for React, Vue, Svelte, Angular and Web Components. Lip-sync, actions, TTS/STT, wake-word." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="dot"></span>
+        <span>Ania&nbsp;<span class="grad-text">Players</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#packages">Packages</a>
+        <a href="./demos/index.html">Live demos</a>
+        <a href="./docs.html">Commands &amp; props</a>
+        <a class="gh" href="https://github.com/rob-d3v" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">One engine · six packages</span>
+      <h1>The avatar player that<br /><span class="grad">speaks every framework</span></h1>
+      <p class="lead">
+        <strong>ania-avatar-core</strong> is a framework-agnostic TypeScript engine that mounts an
+        animated avatar on a <code>&lt;canvas&gt;</code> and drives lip-sync, actions, commands,
+        plugins and TTS/STT/wake-word. The React, Vue, Svelte, Angular and Web-Component wrappers
+        are thin bindings over that one engine — same props, same commands, everywhere.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./demos/index.html">▶ Try the live demos</a>
+        <a class="btn btn-ghost" href="#packages">Browse packages</a>
+      </div>
+
+      <div class="engine-strip">
+        <span class="core-badge">⚙ ania-avatar-core</span>
+        <span class="arrow">→</span>
+        <div class="wrappers">
+          <span class="chip">React</span>
+          <span class="chip">Vue 3</span>
+          <span class="chip">Svelte 5</span>
+          <span class="chip">Angular</span>
+          <span class="chip">Web Component</span>
+          <span class="chip">Vanilla / CDN</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="block" id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Six packages, <span class="grad-text">one API</span></h2>
+        <p>Every package is public on GitHub, ships its built <code>dist/</code>, and is served straight from jsDelivr — no build step required for the CDN drop-ins.</p>
+      </div>
+
+      <div class="pkg-grid">
+
+        <!-- CORE -->
+        <article class="pkg-card">
+          <div class="pkg-head">
+            <span class="pkg-badge b-core">⚙</span>
+            <div>
+              <h3>ania-avatar-core</h3>
+              <span class="npm-name">npm: ania-avatar-core</span>
+            </div>
+          </div>
+          <p class="one-liner">Framework-agnostic engine. UMD global <code>AniaAvatarCore</code> + ESM. Powers every wrapper below.</p>
+          <div class="tag-row">
+            <span class="tag">canvas</span><span class="tag">lip-sync</span><span class="tag">tts/stt</span><span class="tag">192 locales</span>
+          </div>
+          <div class="code">
+            <div class="label"><span>install</span><button class="copy-btn">copy</button></div>
+            <pre><span class="tok-com"># engine only</span>
+npm i ania-avatar-core</pre>
+          </div>
+          <div class="code">
+            <div class="label"><span>cdn · umd global</span><button class="copy-btn">copy</button></div>
+<pre>&lt;script src="https://cdn.jsdelivr.net/gh/rob-d3v/
+  ania-avatar-core/dist/index.global.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const p = AniaAvatarCore.createAniaPlayer(canvas, { autoplay:true });
+  p.load({ url: 'avatar.ania' });
+&lt;/script&gt;</pre>
+          </div>
+          <div class="pkg-links">
+            <a href="https://github.com/rob-d3v/ania-avatar-core" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://cdn.jsdelivr.net/gh/rob-d3v/ania-avatar-core/dist/index.global.js" target="_blank" rel="noopener">CDN ↗</a>
+          </div>
+        </article>
+
+        <!-- REACT -->
+        <article class="pkg-card">
+          <div class="pkg-head">
+            <span class="pkg-badge b-react">R</span>
+            <div>
+              <h3>ania-avatar-react</h3>
+              <span class="npm-name">npm: ania-avatar-react · repo: web-player</span>
+            </div>
+          </div>
+          <p class="one-liner">React components &amp; hooks: <code>&lt;AvatarChatbot&gt;</code>, <code>&lt;AniaAvatar&gt;</code>, <code>useChatbot</code>, 6 TTS providers.</p>
+          <div class="tag-row">
+            <span class="tag">react ≥17</span><span class="tag">chatbot</span><span class="tag">hooks</span>
+          </div>
+          <div class="code">
+            <div class="label"><span>install</span><button class="copy-btn">copy</button></div>
+            <pre>npm i ania-avatar-react</pre>
+          </div>
+          <div class="code">
+            <div class="label"><span>jsx</span><button class="copy-btn">copy</button></div>
+<pre>import { AvatarChatbot } from 'ania-avatar-react';
+
+&lt;AvatarChatbot
+  avatarUrl="avatar.ania"
+  enableTTS enableSTT
+  assistantName="Luna" /&gt;</pre>
+          </div>
+          <div class="pkg-links">
+            <a href="https://github.com/rob-d3v/web-player" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="./demos/react.html">Live demo →</a>
+          </div>
+        </article>
+
+        <!-- VUE -->
+        <article class="pkg-card">
+          <div class="pkg-head">
+            <span class="pkg-badge b-vue">V</span>
+            <div>
+              <h3>ania-avatar-vue</h3>
+              <span class="npm-name">npm: ania-avatar-vue</span>
+            </div>
+          </div>
+          <p class="one-liner">Vue 3 wrapper. UMD global <code>AniaAvatarVue</code>, the <code>useAniaAvatar()</code> composable + components.</p>
+          <div class="tag-row">
+            <span class="tag">vue ≥3.3</span><span class="tag">composable</span><span class="tag">self-contained</span>
+          </div>
+          <div class="code">
+            <div class="label"><span>install</span><button class="copy-btn">copy</button></div>
+            <pre>npm i ania-avatar-vue</pre>
+          </div>
+          <div class="code">
+            <div class="label"><span>cdn · umd global (vue first)</span><button class="copy-btn">copy</button></div>
+<pre>&lt;script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/rob-d3v/
+  ania-avatar-vue/dist/index.umd.cjs"&gt;&lt;/script&gt;</pre>
+          </div>
+          <div class="pkg-links">
+            <a href="https://github.com/rob-d3v/ania-avatar-vue" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="./demos/vue.html">Live demo →</a>
+          </div>
+        </article>
+
+        <!-- SVELTE -->
+        <article class="pkg-card">
+          <div class="pkg-head">
+            <span class="pkg-badge b-svelte">S</span>
+            <div>
+              <h3>ania-avatar-svelte</h3>
+              <span class="npm-name">npm: ania-avatar-svelte</span>
+            </div>
+          </div>
+          <p class="one-liner">Svelte 5 (runes) wrapper. Also ships a self-contained <code>&lt;ania-avatar&gt;</code> custom-element CDN bundle.</p>
+          <div class="tag-row">
+            <span class="tag">svelte ≥5</span><span class="tag">runes</span><span class="tag">custom element</span>
+          </div>
+          <div class="code">
+            <div class="label"><span>install</span><button class="copy-btn">copy</button></div>
+            <pre>npm i ania-avatar-svelte</pre>
+          </div>
+          <div class="code">
+            <div class="label"><span>cdn · custom element drop-in</span><button class="copy-btn">copy</button></div>
+<pre>&lt;script src="https://cdn.jsdelivr.net/gh/rob-d3v/
+  ania-avatar-svelte/dist/ania-avatar-element.js"&gt;&lt;/script&gt;
+&lt;ania-avatar avatar-url="avatar.ania"&gt;&lt;/ania-avatar&gt;</pre>
+          </div>
+          <div class="pkg-links">
+            <a href="https://github.com/rob-d3v/ania-avatar-svelte" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="./demos/svelte.html">Live demo →</a>
+          </div>
+        </article>
+
+        <!-- ANGULAR -->
+        <article class="pkg-card">
+          <div class="pkg-head">
+            <span class="pkg-badge b-angular">A</span>
+            <div>
+              <h3>ania-avatar-angular</h3>
+              <span class="npm-name">npm: ania-avatar-angular</span>
+            </div>
+          </div>
+          <p class="one-liner">Standalone, signal-based Angular component (<code>&lt;ania-avatar&gt;</code>) + injectable <code>AniaAvatarService</code>.</p>
+          <div class="tag-row">
+            <span class="tag">angular ≥18</span><span class="tag">standalone</span><span class="tag">signals</span>
+          </div>
+          <div class="code">
+            <div class="label"><span>install</span><button class="copy-btn">copy</button></div>
+            <pre>npm i ania-avatar-angular ania-avatar-core --legacy-peer-deps</pre>
+          </div>
+          <div class="code">
+            <div class="label"><span>template</span><button class="copy-btn">copy</button></div>
+<pre>import { AniaAvatarComponent } from 'ania-avatar-angular';
+
+&lt;ania-avatar [avatarUrl]="url" [lipSyncEnabled]="true"&gt;&lt;/ania-avatar&gt;</pre>
+          </div>
+          <div class="pkg-links">
+            <a href="https://github.com/rob-d3v/ania-avatar-angular" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="./demos/angular.html">Code &amp; guide →</a>
+          </div>
+        </article>
+
+        <!-- WEB COMPONENT -->
+        <article class="pkg-card">
+          <div class="pkg-head">
+            <span class="pkg-badge b-wc">&lt;/&gt;</span>
+            <div>
+              <h3>ania-avatar-wc</h3>
+              <span class="npm-name">npm: ania-avatar-wc</span>
+            </div>
+          </div>
+          <p class="one-liner">The killer drop-in: a Lit-built <code>&lt;ania-avatar&gt;</code> custom element. One script tag, works anywhere HTML does.</p>
+          <div class="tag-row">
+            <span class="tag">lit</span><span class="tag">any framework</span><span class="tag">zero-setup</span>
+          </div>
+          <div class="code">
+            <div class="label"><span>install</span><button class="copy-btn">copy</button></div>
+            <pre>npm i ania-avatar-wc --legacy-peer-deps</pre>
+          </div>
+          <div class="code">
+            <div class="label"><span>cdn · the one-tag drop-in</span><button class="copy-btn">copy</button></div>
+<pre>&lt;script src="https://cdn.jsdelivr.net/gh/rob-d3v/
+  ania-avatar-wc/dist/ania-avatar.js"&gt;&lt;/script&gt;
+&lt;ania-avatar avatar-url="avatar.ania" lip-sync-enabled&gt;&lt;/ania-avatar&gt;</pre>
+          </div>
+          <div class="pkg-links">
+            <a href="https://github.com/rob-d3v/ania-avatar-wc" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="./demos/web-component.html">Live demo →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:10px;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Shared <span class="grad-text">command vocabulary</span></h2>
+        <p>Because they share one engine, every wrapper understands the same desktop-style command line and the same prop names.</p>
+      </div>
+      <div class="table-wrap" style="max-width:760px;margin:0 auto;">
+        <table class="cmd-table">
+          <thead><tr><th>Verb</th><th>Example</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>action</code></td><td><code>action 1</code></td><td>Trigger an action clip by id or index</td></tr>
+            <tr><td><code>speed</code></td><td><code>speed 2 4</code></td><td>Set idle / talk animation speeds</td></tr>
+            <tr><td><code>tts</code></td><td><code>tts "hello"</code></td><td>Speak text through the active TTS engine</td></tr>
+            <tr><td><code>show / hide / toggle</code></td><td><code>toggle</code></td><td>Play / pause / flip visibility</td></tr>
+            <tr><td><code>help</code></td><td><code>help</code></td><td>Return the full verb list</td></tr>
+          </tbody>
+        </table>
+        <p style="text-align:center;margin:6px 0 14px;"><a href="./docs.html">See all commands &amp; props →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>Ania Players ecosystem · built on <strong>ania-avatar-core</strong> · MIT</span>
+      <span><a href="https://github.com/rob-d3v" target="_blank" rel="noopener">github.com/rob-d3v</a></span>
+    </div>
+  </footer>
+
+  <script src="./assets/main.js"></script>
+</body>
+</html>

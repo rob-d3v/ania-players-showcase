@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live demos — Ania Players</title>
+  <meta name="description" content="Live, CDN-powered demos of the Ania avatar player wrappers: Web Component, Svelte custom element, Vue 3 and React." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span><span>Ania&nbsp;<span class="grad-text">Players</span></span></a>
+      <div class="nav-links">
+        <a href="../index.html#packages">Packages</a>
+        <a href="./index.html">Live demos</a>
+        <a href="../docs.html">Commands &amp; props</a>
+        <a class="gh" href="https://github.com/rob-d3v" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Live <span class="grad-text">demos</span></h1>
+      <p>Each demo loads its package straight from <strong>jsDelivr</strong> — exactly the CDN snippets shown on the landing page. Open the console to watch the engine events fire.</p>
+    </div>
+  </header>
+
+  <section class="block" style="padding-top:30px;">
+    <div class="wrap">
+      <div class="note info">
+        <span class="ic">ℹ️</span>
+        <span><strong>About the avatar source.</strong> The Ania marketplace serves avatars per-licence (authenticated), so there is no public, unencrypted sample <code>.ania</code> we can bundle here. Each demo therefore gives you an <strong>avatar-URL input</strong> (plus an optional password for personal/encrypted files): paste any reachable <code>.ania</code> or avatar <code>.json</code> and the player will load it live. The wrapper itself — element registration, props, events, commands — is real and running from the CDN regardless.</span>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg-card">
+          <div class="pkg-head"><span class="pkg-badge b-wc">&lt;/&gt;</span><div><h3>Web Component</h3><span class="npm-name">ania-avatar-wc</span></div></div>
+          <p class="one-liner">One <code>&lt;script&gt;</code> defines <code>&lt;ania-avatar&gt;</code> (Lit + core inlined). The purest drop-in.</p>
+          <div class="tag-row"><span class="tag live">● live · CDN</span></div>
+          <div class="pkg-links"><a class="btn btn-primary" style="padding:10px 18px;" href="./web-component.html">Open demo →</a></div>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-head"><span class="pkg-badge b-svelte">S</span><div><h3>Svelte custom element</h3><span class="npm-name">ania-avatar-svelte</span></div></div>
+          <p class="one-liner">The Svelte 5 build's self-contained <code>&lt;ania-avatar&gt;</code> element bundle.</p>
+          <div class="tag-row"><span class="tag live">● live · CDN</span></div>
+          <div class="pkg-links"><a class="btn btn-primary" style="padding:10px 18px;" href="./svelte.html">Open demo →</a></div>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-head"><span class="pkg-badge b-vue">V</span><div><h3>Vue 3</h3><span class="npm-name">ania-avatar-vue</span></div></div>
+          <p class="one-liner">Vue 3 UMD + the <code>AniaAvatarVue</code> UMD global, mounted live.</p>
+          <div class="tag-row"><span class="tag live">● live · CDN</span></div>
+          <div class="pkg-links"><a class="btn btn-primary" style="padding:10px 18px;" href="./vue.html">Open demo →</a></div>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-head"><span class="pkg-badge b-react">R</span><div><h3>React</h3><span class="npm-name">ania-avatar-react</span></div></div>
+          <p class="one-liner">React 18 + the lib via ESM. CDN publish pending — falls back to a snippet.</p>
+          <div class="tag-row"><span class="tag snippet">◐ snippet + attempt</span></div>
+          <div class="pkg-links"><a class="btn btn-ghost" style="padding:10px 18px;" href="./react.html">Open demo →</a></div>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-head"><span class="pkg-badge b-angular">A</span><div><h3>Angular</h3><span class="npm-name">ania-avatar-angular</span></div></div>
+          <p class="one-liner">An APF/npm library — no sane static CDN mount. Code + install guide instead.</p>
+          <div class="tag-row"><span class="tag snippet">◐ snippet only</span></div>
+          <div class="pkg-links"><a class="btn btn-ghost" style="padding:10px 18px;" href="./angular.html">Code &amp; guide →</a></div>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-head"><span class="pkg-badge b-core">⚙</span><div><h3>Core engine</h3><span class="npm-name">ania-avatar-core</span></div></div>
+          <p class="one-liner">The raw imperative API via the <code>AniaAvatarCore</code> UMD global on a bare canvas.</p>
+          <div class="tag-row"><span class="tag live">● live · CDN</span></div>
+          <div class="pkg-links"><a class="btn btn-primary" style="padding:10px 18px;" href="./core.html">Open demo →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>Ania Players ecosystem · built on <strong>ania-avatar-core</strong> · MIT</span>
+      <span><a href="https://github.com/rob-d3v" target="_blank" rel="noopener">github.com/rob-d3v</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

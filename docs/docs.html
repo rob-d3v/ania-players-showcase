@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commands &amp; props — Ania Players</title>
+  <meta name="description" content="The shared command verbs and common props understood by every Ania avatar player wrapper." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html"><span class="dot"></span><span>Ania&nbsp;<span class="grad-text">Players</span></span></a>
+      <div class="nav-links">
+        <a href="./index.html#packages">Packages</a>
+        <a href="./demos/index.html">Live demos</a>
+        <a href="./docs.html">Commands &amp; props</a>
+        <a class="gh" href="https://github.com/rob-d3v" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Commands &amp; <span class="grad-text">props</span></h1>
+      <p>One engine means one vocabulary. Every wrapper — React, Vue, Svelte, Angular, Web Component — understands the same desktop-style command line and the same prop names.</p>
+    </div>
+  </header>
+
+  <section class="block" style="padding-top:30px;">
+    <div class="wrap">
+
+      <div class="section-head" style="margin-bottom:24px;">
+        <h2>Command <span class="grad-text">verbs</span></h2>
+        <p>Run them via <code>runCommand(line)</code> (wrappers), <code>el.runCommand(line)</code> (Web Component), or <code>executeCommand(line, ctx)</code> (core).</p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:48px;">
+        <table class="cmd-table">
+          <thead><tr><th>Verb</th><th>Example</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>show</code></td><td><code>show</code></td><td>Make the avatar visible / resume playback.</td></tr>
+            <tr><td><code>hide</code></td><td><code>hide</code></td><td>Hide the avatar / pause playback.</td></tr>
+            <tr><td><code>toggle</code></td><td><code>toggle</code></td><td>Flip between shown and hidden.</td></tr>
+            <tr><td><code>action</code></td><td><code>action 1</code> · <code>action wave</code></td><td>Trigger an action clip by index or id.</td></tr>
+            <tr><td><code>actions</code></td><td><code>actions</code></td><td>List the available actions for the loaded avatar.</td></tr>
+            <tr><td><code>info</code></td><td><code>info</code></td><td>Return avatar / player status info.</td></tr>
+            <tr><td><code>speed</code></td><td><code>speed 2 4</code></td><td>Set idle and (optionally) talk animation speeds.</td></tr>
+            <tr><td><code>sensitivity</code></td><td><code>sensitivity 0.6</code></td><td>Set lip-sync sensitivity (0..1).</td></tr>
+            <tr><td><code>mute</code></td><td><code>mute</code></td><td>Mute the avatar's audio output.</td></tr>
+            <tr><td><code>unmute</code></td><td><code>unmute</code></td><td>Unmute audio.</td></tr>
+            <tr><td><code>tts</code></td><td><code>tts "hello there"</code></td><td>Speak text through the active TTS engine.</td></tr>
+            <tr><td><code>ask</code> <span style="color:var(--text-faint)">(alias <code>provider</code>)</span></td><td><code>ask "what's the weather?"</code></td><td>Send text to the chat/LLM webhook and speak the reply.</td></tr>
+            <tr><td><code>wake</code></td><td><code>wake</code></td><td>Fire the wake-word action (open chat / warm TTS).</td></tr>
+            <tr><td><code>stop</code></td><td><code>stop</code></td><td>Stop speaking / cancel the current action.</td></tr>
+            <tr><td><code>help</code></td><td><code>help</code></td><td>Return <code>{ ok, message }</code> with the full verb list.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head" style="margin-bottom:24px;">
+        <h2>Common <span class="grad-text">props</span></h2>
+        <p>Shared across wrappers (camelCase in JS frameworks; kebab-case attributes on the Web Component &amp; Svelte custom element, e.g. <code>avatar-url</code>).</p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:36px;">
+        <table class="props-table">
+          <thead><tr><th>Prop</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>avatarUrl</code></td><td>string</td><td>URL to a <code>.ania</code> or avatar <code>.json</code> file (market or personal).</td></tr>
+            <tr><td><code>avatarPassword</code></td><td>string</td><td>Password for an encrypted (personal) <code>.ania</code> file.</td></tr>
+            <tr><td><code>avatarData</code></td><td>object</td><td>Already-decrypted data — skips the fetch/decrypt.</td></tr>
+            <tr><td><code>authToken</code></td><td>string</td><td>Bearer token for the avatar URL download.</td></tr>
+            <tr><td><code>width</code> / <code>height</code></td><td>number</td><td>Canvas size in px (default 320).</td></tr>
+            <tr><td><code>theme</code></td><td>'dark' | 'light' | 'blue' | 'purple'</td><td>Container color theme.</td></tr>
+            <tr><td><code>position</code></td><td>'bottom-left' | 'bottom-right' | 'top-left' | 'top-right'</td><td>Fixed-position anchor.</td></tr>
+            <tr><td><code>idleSpeed</code> / <code>talkSpeed</code></td><td>number</td><td>Animation speed multipliers.</td></tr>
+            <tr><td><code>autoCalculateSpeed</code></td><td>boolean</td><td>Derive optimal speeds from the avatar's fps.</td></tr>
+            <tr><td><code>lipSyncEnabled</code></td><td>boolean</td><td>Enable real-time lip-sync from mic audio.</td></tr>
+            <tr><td><code>lipSyncIntensity</code></td><td>number</td><td>Openness boost, 0..1 (default 0.6).</td></tr>
+            <tr><td><code>lipSyncResponsiveness</code></td><td>number</td><td>Envelope smoothing, 0.05..1 (default 0.5).</td></tr>
+            <tr><td><code>lipSyncSustainStyle</code></td><td>'hold' | 'wiggle'</td><td>Mouth behaviour during sustained speech.</td></tr>
+            <tr><td><code>actions</code></td><td>ActionConfig[]</td><td>Action clip definitions (frame ranges, audio, hotkeys).</td></tr>
+            <tr><td><code>ttsProvider</code></td><td>'browser' | 'tiktok' | 'elevenlabs' | 'google' | 'azure' | 'piper'</td><td>Active TTS provider.</td></tr>
+            <tr><td><code>sttProvider</code></td><td>'browser' | 'google'</td><td>Active STT provider.</td></tr>
+            <tr><td><code>wakeWordEnabled</code> / <code>wakeWordModelUrl</code></td><td>boolean / string</td><td>On-device wake-word (needs <code>onnxruntime-web</code>).</td></tr>
+            <tr><td><code>webhookUrl</code></td><td>string</td><td>Chat/LLM webhook (n8n-style) for the chatbot component.</td></tr>
+            <tr><td><code>enablePostMessageControl</code></td><td>boolean</td><td>Install an origin-allowlisted <code>postMessage</code> command listener.</td></tr>
+            <tr><td><code>locale</code></td><td>string (BCP-47)</td><td>UI language for built-in strings (~190 locales bundled).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head" style="margin-bottom:24px;">
+        <h2>Events</h2>
+        <p>Emitted as framework events (<code>@load</code>, <code>onload</code>, <code>(load)</code>) or DOM <code>CustomEvent</code>s on the custom elements (<code>ania-load</code> / <code>load</code>).</p>
+      </div>
+      <div class="table-wrap" style="max-width:680px;">
+        <table class="props-table">
+          <thead><tr><th>Event</th><th>Payload</th></tr></thead>
+          <tbody>
+            <tr><td><code>load</code></td><td>the loaded avatar data (frames, config)</td></tr>
+            <tr><td><code>talkStart</code> / <code>talkEnd</code></td><td>—</td></tr>
+            <tr><td><code>actionStart</code> / <code>actionEnd</code></td><td>action id</td></tr>
+            <tr><td><code>error</code></td><td>the Error</td></tr>
+            <tr><td><code>close</code></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="text-align:center;margin-top:40px;"><a class="btn btn-primary" href="./demos/index.html">▶ See it running →</a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>Ania Players ecosystem · built on <strong>ania-avatar-core</strong> · MIT</span>
+      <span><a href="https://github.com/rob-d3v" target="_blank" rel="noopener">github.com/rob-d3v</a></span>
+    </div>
+  </footer>
+
+  <script src="./assets/main.js"></script>
+</body>
+</html>

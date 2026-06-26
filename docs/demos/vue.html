@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vue 3 demo — Ania Players</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="./demo-shared.css" />
+
+  <!-- Vue 3 UMD first, then the AniaAvatarVue UMD global — both from jsDelivr. -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/rob-d3v/ania-avatar-vue/dist/index.umd.cjs"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span><span>Ania&nbsp;<span class="grad-text">Players</span></span></a>
+      <div class="nav-links">
+        <a href="../index.html#packages">Packages</a>
+        <a href="./index.html">Live demos</a>
+        <a href="../docs.html">Commands &amp; props</a>
+        <a class="gh" href="https://github.com/rob-d3v/ania-avatar-vue" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" style="padding-top:34px;padding-bottom:40px;">
+    <a class="demo-back" href="./index.html">← All demos</a>
+    <div class="page-head" style="text-align:left;padding:0 0 8px;">
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Vue 3 — <span class="grad-text">AniaAvatarVue</span></h1>
+      <p style="margin:0;">Vue 3 UMD plus the <code>AniaAvatarVue</code> UMD global, registered via <code>app.use(AniaAvatarPlugin)</code> and mounted live.</p>
+    </div>
+    <div class="demo-meta">
+      <span class="status-pill live">● LIVE from CDN</span>
+      <span class="src">vue@3 · cdn.jsdelivr.net/gh/rob-d3v/ania-avatar-vue/dist/index.umd.cjs</span>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-bar"><h3>Running demo</h3><span id="reg" class="status-pill snippet">mounting…</span></div>
+      <div class="demo-body">
+        <div class="note info" style="margin-bottom:18px;">
+          <span class="ic">ℹ️</span>
+          <span>Below is a real Vue 3 app: it registers the <code>AniaAvatarPlugin</code> from the UMD global and renders <code>&lt;ania-avatar&gt;</code> bound to reactive props. Paste an avatar URL (+ password) and click Load to drive it.</span>
+        </div>
+
+        <!-- Vue mounts here -->
+        <div id="app">
+          <div class="demo-stage">
+            <div class="stage-canvas avatar-host">
+              <ania-avatar
+                ref="avatar"
+                :avatar-url="url"
+                :avatar-password="pw"
+                :width="320" :height="320"
+                theme="dark"
+                :lip-sync-enabled="true"
+                @load="onLoad" @talk-start="() => log('talkStart')" @action-start="(id) => log('actionStart ' + id)"
+              ></ania-avatar>
+            </div>
+            <div class="stage-side">
+              <div class="field"><input v-model="urlInput" type="text" placeholder="https://…/avatar.ania  (or .json)" /></div>
+              <div class="field">
+                <input v-model="pwInput" type="text" placeholder="password (optional)" />
+                <button @click="loadAvatar">Load avatar</button>
+              </div>
+              <div class="demo-controls">
+                <button @click="cmd('actions')">runCommand('actions')</button>
+                <button @click="cmd('action 1')">runCommand('action 1')</button>
+                <button @click="cmd('speed 2 4')">runCommand('speed 2 4')</button>
+                <button @click="cmd('help')">runCommand('help')</button>
+              </div>
+              <div class="demo-log" v-text="logText"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code" style="margin-top:24px;max-width:760px;">
+      <div class="label"><span>cdn integration</span><button class="copy-btn">copy</button></div>
+<pre>&lt;script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/rob-d3v/ania-avatar-vue/dist/index.umd.cjs"&gt;&lt;/script&gt;
+
+&lt;div id="app"&gt;
+  &lt;ania-avatar :avatar-url="url" :width="320" :height="320" theme="dark"&gt;&lt;/ania-avatar&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  const { createApp } = Vue;
+  createApp({ data: () =&gt; ({ url: 'avatar.ania' }) })
+    .use(AniaAvatarVue.AniaAvatarPlugin)
+    .mount('#app');
+&lt;/script&gt;</pre>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><span>Ania Players · ania-avatar-vue · MIT</span><span><a href="https://github.com/rob-d3v/ania-avatar-vue" target="_blank" rel="noopener">GitHub ↗</a></span></div></footer>
+
+  <script src="../assets/main.js"></script>
+  <script>
+    (function () {
+      const reg = document.getElementById('reg');
+      if (!window.Vue || !window.AniaAvatarVue) {
+        reg.textContent = '✗ CDN not loaded';
+        document.querySelector('#app .demo-log')?.append('Vue or AniaAvatarVue UMD failed to load from jsDelivr.');
+        return;
+      }
+      const { createApp, ref } = Vue;
+      const app = createApp({
+        setup() {
+          const avatar   = ref(null);
+          const url      = ref('');
+          const pw       = ref('');
+          const urlInput = ref('');
+          const pwInput  = ref('');
+          const logText  = ref('Ready. Vue app mounted; AniaAvatarVue UMD loaded from jsDelivr.\n');
+          const log = (m) => { logText.value += m + '\n'; };
+          const onLoad = (d) => log('load — frames: ' + (d?.video?.frames?.length ?? '?'));
+          const loadAvatar = () => {
+            if (!urlInput.value.trim()) { log('Enter an avatar URL first.'); return; }
+            pw.value  = pwInput.value.trim();
+            url.value = urlInput.value.trim();
+            log('→ avatar-url = ' + url.value + (pw.value ? ' (+password)' : ''));
+          };
+          const cmd = (line) => {
+            const h = avatar.value;
+            const fn = h && (h.runCommand || (h.getHandle && h.getHandle().runCommand));
+            if (!fn) { log("runCommand not available until an avatar is loaded."); return; }
+            try { const r = fn.call(h, line); log('runCommand("' + line + '") → ' + (typeof r === 'object' ? JSON.stringify(r) : r)); }
+            catch (e) { log('runCommand error: ' + e.message); }
+          };
+          return { avatar, url, pw, urlInput, pwInput, logText, onLoad, loadAvatar, cmd, log };
+        },
+      });
+      app.use(AniaAvatarVue.AniaAvatarPlugin);
+      app.mount('#app');
+      reg.textContent = '✓ Vue app mounted';
+      reg.className = 'status-pill live';
+    })();
+  </script>
+</body>
+</html>

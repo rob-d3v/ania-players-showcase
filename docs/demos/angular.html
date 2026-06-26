@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angular guide — Ania Players</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="./demo-shared.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span><span>Ania&nbsp;<span class="grad-text">Players</span></span></a>
+      <div class="nav-links">
+        <a href="../index.html#packages">Packages</a>
+        <a href="./index.html">Live demos</a>
+        <a href="../docs.html">Commands &amp; props</a>
+        <a class="gh" href="https://github.com/rob-d3v/ania-avatar-angular" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" style="padding-top:34px;padding-bottom:40px;">
+    <a class="demo-back" href="./index.html">← All demos</a>
+    <div class="page-head" style="text-align:left;padding:0 0 8px;">
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Angular — <span class="grad-text">standalone &amp; signals</span></h1>
+      <p style="margin:0;">A standalone, OnPush, signal-based <code>&lt;ania-avatar&gt;</code> component plus an injectable <code>AniaAvatarService</code>.</p>
+    </div>
+    <div class="demo-meta">
+      <span class="status-pill snippet">◐ code &amp; guide</span>
+      <span class="src">npm: ania-avatar-angular · Angular ≥18</span>
+    </div>
+
+    <div class="note">
+      <span class="ic">⚠️</span>
+      <span><strong>Why no live mount here?</strong> <code>ania-avatar-angular</code> is an Angular Package Format (APF) library meant to be consumed by the Angular compiler in an npm project — it has no self-contained IIFE/UMD bundle to drop onto a static page. Mounting it would mean shipping a whole Angular app and compiler, which isn't appropriate for a static showcase. Instead, here is the exact integration, plus a one-click sandbox to run it.</span>
+    </div>
+
+    <div style="margin:0 0 24px;">
+      <a class="btn btn-primary" href="https://stackblitz.com/fork/angular" target="_blank" rel="noopener">⚡ Open an Angular sandbox on StackBlitz →</a>
+      <a class="btn btn-ghost" style="margin-left:8px;" href="https://github.com/rob-d3v/ania-avatar-angular" target="_blank" rel="noopener">View the library on GitHub →</a>
+    </div>
+
+    <div class="code" style="max-width:780px;">
+      <div class="label"><span>install</span><button class="copy-btn">copy</button></div>
+<pre>npm i ania-avatar-angular ania-avatar-core --legacy-peer-deps
+# optional (on-device wake-word + neural TTS):
+npm i onnxruntime-web piper-tts-web</pre>
+    </div>
+
+    <div class="code" style="max-width:780px;margin-top:14px;">
+      <div class="label"><span>standalone component</span><button class="copy-btn">copy</button></div>
+<pre>import { Component } from '@angular/core';
+import { AniaAvatarComponent } from 'ania-avatar-angular';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [AniaAvatarComponent],
+  template: `
+    &lt;ania-avatar
+      [avatarUrl]="url"
+      [width]="320" [height]="320"
+      [lipSyncEnabled]="true"
+      (load)="onLoad($event)"
+      (talkStart)="onTalk()"&gt;
+    &lt;/ania-avatar&gt;
+  `,
+})
+export class AppComponent {
+  url = '/avatars/ania.ania';
+  onLoad(data: unknown) { console.log('avatar loaded', data); }
+  onTalk() { console.log('talking'); }
+}</pre>
+    </div>
+
+    <div class="code" style="max-width:780px;margin-top:14px;">
+      <div class="label"><span>imperative control via AniaAvatarService</span><button class="copy-btn">copy</button></div>
+<pre>import { viewChild } from '@angular/core';
+import { AniaAvatarComponent } from 'ania-avatar-angular';
+
+private avatar = viewChild.required&lt;AniaAvatarComponent&gt;('a');
+
+wave() {
+  const svc = this.avatar().service;
+  svc.triggerAction('wave');     // trigger an action
+  svc.setTalking(true);          // force talking
+  svc.runCommand('speed 2 4');   // desktop-style command line
+  console.log(svc.talking());    // signal state
+}</pre>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><span>Ania Players · ania-avatar-angular · MIT</span><span><a href="https://github.com/rob-d3v/ania-avatar-angular" target="_blank" rel="noopener">GitHub ↗</a></span></div></footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

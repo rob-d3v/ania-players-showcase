@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svelte custom-element demo — Ania Players</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="./demo-shared.css" />
+
+  <!-- The Svelte 5 build's self-contained custom element (core bundled in), from jsDelivr. -->
+  <script type="module" src="https://cdn.jsdelivr.net/gh/rob-d3v/ania-avatar-svelte/dist/ania-avatar-element.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span><span>Ania&nbsp;<span class="grad-text">Players</span></span></a>
+      <div class="nav-links">
+        <a href="../index.html#packages">Packages</a>
+        <a href="./index.html">Live demos</a>
+        <a href="../docs.html">Commands &amp; props</a>
+        <a class="gh" href="https://github.com/rob-d3v/ania-avatar-svelte" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" style="padding-top:34px;padding-bottom:40px;">
+    <a class="demo-back" href="./index.html">← All demos</a>
+    <div class="page-head" style="text-align:left;padding:0 0 8px;">
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Svelte 5 <span class="grad-text">custom element</span></h1>
+      <p style="margin:0;">The Svelte build ships a self-contained <code>&lt;ania-avatar&gt;</code> element bundle — drop the one script, write the tag.</p>
+    </div>
+    <div class="demo-meta">
+      <span class="status-pill live">● LIVE from CDN</span>
+      <span class="src">cdn.jsdelivr.net/gh/rob-d3v/ania-avatar-svelte/dist/ania-avatar-element.js</span>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-bar"><h3>Running demo</h3><span id="reg" class="status-pill snippet">checking…</span></div>
+      <div class="demo-body">
+        <div class="note info" style="margin-bottom:18px;">
+          <span class="ic">ℹ️</span>
+          <span>The Svelte custom-element bundle exposes a focused subset of props (source, size, theme, idle/talk speed, basic lip-sync, initial action). Paste an avatar URL (+ password for encrypted files) to load one live. For the full prop surface (TTS/STT/wake-word/webhook) use the <code>&lt;AniaAvatar&gt;</code> Svelte component in a SvelteKit app.</span>
+        </div>
+
+        <div class="demo-stage">
+          <div class="stage-canvas avatar-host">
+            <ania-avatar id="av" width="320" height="320" theme="dark" lip-sync-enabled></ania-avatar>
+          </div>
+          <div class="stage-side">
+            <div class="field"><input id="url" type="text" placeholder="https://…/avatar.ania  (or .json)" /></div>
+            <div class="field">
+              <input id="pw" type="text" placeholder="password (optional)" />
+              <button id="load">Load avatar</button>
+            </div>
+            <div class="demo-controls">
+              <button onclick="av.play && av.play()">play()</button>
+              <button onclick="av.pause && av.pause()">pause()</button>
+              <button onclick="av.setTalking && av.setTalking(true)">setTalking(true)</button>
+              <button onclick="av.setTalking && av.setTalking(false)">setTalking(false)</button>
+              <button onclick="logCmd(av.runCommand && av.runCommand('actions'))">runCommand('actions')</button>
+              <button onclick="logCmd(av.runCommand && av.runCommand('action 1'))">runCommand('action 1')</button>
+            </div>
+            <div id="log" class="demo-log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code" style="margin-top:24px;max-width:760px;">
+      <div class="label"><span>cdn drop-in</span><button class="copy-btn">copy</button></div>
+<pre>&lt;script src="https://cdn.jsdelivr.net/gh/rob-d3v/ania-avatar-svelte/dist/ania-avatar-element.js"&gt;&lt;/script&gt;
+
+&lt;ania-avatar avatar-url="avatar.ania" width="320" height="320"
+             theme="dark" lip-sync-enabled&gt;&lt;/ania-avatar&gt;</pre>
+    </div>
+
+    <div class="code" style="margin-top:14px;max-width:760px;">
+      <div class="label"><span>or, in a SvelteKit app</span><button class="copy-btn">copy</button></div>
+<pre>&lt;script&gt;
+  import { AniaAvatar } from 'ania-avatar-svelte';
+&lt;/script&gt;
+
+&lt;AniaAvatar avatarUrl="/avatar.ania" lipSyncEnabled
+            onload={() =&gt; console.log('loaded')} /&gt;</pre>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><span>Ania Players · ania-avatar-svelte · MIT</span><span><a href="https://github.com/rob-d3v/ania-avatar-svelte" target="_blank" rel="noopener">GitHub ↗</a></span></div></footer>
+
+  <script src="../assets/main.js"></script>
+  <script type="module">
+    const av  = document.getElementById('av');
+    const log = document.getElementById('log');
+    const reg = document.getElementById('reg');
+    window.av = av;
+    const print = (...a) => { log.textContent += a.join(' ') + '\n'; log.scrollTop = log.scrollHeight; };
+    window.logCmd = (r) => print('runCommand →', r == null ? '(n/a)' : (typeof r === 'object' ? JSON.stringify(r) : r));
+
+    customElements.whenDefined('ania-avatar').then(() => {
+      reg.textContent = '✓ <ania-avatar> registered';
+      reg.className = 'status-pill live';
+      print('customElements.get("ania-avatar"):', !!customElements.get('ania-avatar'));
+    });
+    setTimeout(() => {
+      if (!customElements.get('ania-avatar')) {
+        reg.textContent = '✗ not registered (network?)';
+        print('Element not registered — check the network tab for the jsDelivr request.');
+      }
+    }, 6000);
+
+    // The Svelte element emits plain DOM CustomEvents.
+    for (const evt of ['load','talkstart','talkend','actionstart','actionend','error']) {
+      av.addEventListener(evt, (e) => {
+        const d = e.detail;
+        if (evt === 'load') print('event: load — frames:', d?.video?.frames?.length ?? '?');
+        else if (evt === 'error') print('event: error —', d?.error?.message ?? d?.message ?? '');
+        else print('event:', evt, d?.id ? '— ' + d.id : '');
+      });
+    }
+
+    document.getElementById('load').addEventListener('click', () => {
+      const url = document.getElementById('url').value.trim();
+      const pw  = document.getElementById('pw').value.trim();
+      if (!url) { print('Enter an avatar URL first.'); return; }
+      if (pw) av.setAttribute('avatar-password', pw);
+      av.setAttribute('avatar-url', url);
+      print('→ avatar-url =', url, pw ? '(+password)' : '');
+    });
+
+    print('Ready. Svelte custom-element bundle requested from jsDelivr.');
+  </script>
+</body>
+</html>
